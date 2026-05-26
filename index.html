@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Convite de Casamento Elegante</title>
+
+  <!-- GOOGLE FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --gold:#d4af37;
+      --gold-light:#f4e4a6;
+      --black:#0d0d0d;
+      --white:#ffffff;
+      --bg:#111111;
+      --card:#1a1a1a;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:linear-gradient(135deg,#0a0a0a,#1b1b1b,#0a0a0a);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* ===============================
+       CAPA DO CONVITE
+    ================================= */
+
+    .cover{
+      position:fixed;
+      width:100%;
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1400&auto=format&fit=crop') center/cover;
+      z-index:999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      transition:1.5s;
+    }
+
+    .cover.hide{
+      transform:translateY(-100%);
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .envelope{
+      width:320px;
+      height:220px;
+      background:linear-gradient(145deg,#222,#111);
+      border:2px solid var(--gold);
+      position:relative;
+      border-radius:10px;
+      box-shadow:0 0 40px rgba(212,175,55,.3);
+      overflow:hidden;
+    }
+
+    .envelope::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:linear-gradient(135deg,transparent 49%,var(--gold) 50%,transparent 51%);
+      opacity:.15;
+    }
+
+    .seal{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      background:radial-gradient(circle,var(--gold-light),var(--gold));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 20px rgba(212,175,55,.6);
+      z-index:5;
+    }
+
+    .seal:hover{
+      transform:translate(-50%,-50%) scale(1.1);
+    }
+
+    .seal span{
+      color:#000;
+      font-size:30px;
+      font-weight:bold;
+    }
+
+    .cover-text{
+      margin-top:40px;
+      text-align:center;
+    }
+
+    .cover-text h1{
+      font-family:'Cinzel', serif;
+      font-size:42px;
+      color:var(--gold);
+      letter-spacing:3px;
+    }
+
+    .cover-text p{
+      margin-top:10px;
+      color:#ddd;
+    }
+
+    /* ===============================
+       CONTEÚDO PRINCIPAL
+    ================================= */
+
+    .main{
+      display:none;
+      animation:fadeIn 2s ease;
+    }
+
+    .main.show{
+      display:block;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle,var(--gold),transparent 70%);
+      opacity:.08;
+      top:-100px;
+      right:-100px;
+    }
+
+    .card{
+      width:100%;
+      max-width:1100px;
+      background:rgba(255,255,255,.04);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(212,175,55,.25);
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 10px 50px rgba(0,0,0,.5);
+    }
+
+    .top{
+      padding:60px 40px 30px;
+      text-align:center;
+      position:relative;
+    }
+
+    .top h3{
+      color:var(--gold-light);
+      letter-spacing:5px;
+      margin-bottom:15px;
+      font-weight:300;
+    }
+
+    .top h1{
+      font-family:'Cinzel', serif;
+      font-size:58px;
+      color:var(--gold);
+      margin-bottom:15px;
+    }
+
+    .top p{
+      color:#ddd;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .couple-photo{
+      width:240px;
+      height:240px;
+      margin:40px auto 20px;
+      border-radius:50%;
+      border:5px solid var(--gold);
+      overflow:hidden;
+      box-shadow:0 0 30px rgba(212,175,55,.5);
+    }
+
+    .couple-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* DATE */
+
+    .date-box{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+      margin-top:40px;
+    }
+
+    .date-item{
+      width:130px;
+      height:130px;
+      border-radius:20px;
+      border:1px solid rgba(212,175,55,.4);
+      background:rgba(255,255,255,.03);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      transition:.4s;
+    }
+
+    .date-item:hover{
+      transform:translateY(-8px);
+      box-shadow:0 0 20px rgba(212,175,55,.3);
+    }
+
+    .date-item h2{
+      font-size:38px;
+      color:var(--gold);
+    }
+
+    .date-item span{
+      color:#ddd;
+      margin-top:6px;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-size:13px;
+    }
+
+    /* BOTÕES */
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:25px;
+      padding:50px 20px 60px;
+    }
+
+    .circle-btn{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      border:2px solid var(--gold);
+      background:linear-gradient(145deg,#1f1f1f,#111);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      color:white;
+      text-decoration:none;
+      transition:.4s;
+      cursor:pointer;
+      text-align:center;
+      padding:10px;
+      box-shadow:0 0 20px rgba(212,175,55,.15);
+    }
+
+    .circle-btn:hover{
+      transform:translateY(-10px) scale(1.05);
+      box-shadow:0 0 30px rgba(212,175,55,.5);
+    }
+
+    .circle-btn i{
+      font-size:32px;
+      margin-bottom:10px;
+      color:var(--gold);
+    }
+
+    .circle-btn span{
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    /* TIMELINE */
+
+    .timeline{
+      padding:70px 20px;
+      text-align:center;
+    }
+
+    .timeline h2{
+      font-family:'Cinzel', serif;
+      color:var(--gold);
+      font-size:40px;
+      margin-bottom:50px;
+    }
+
+    .timeline-container{
+      max-width:900px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .timeline-card{
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(212,175,55,.2);
+      border-radius:25px;
+      padding:35px;
+      transition:.4s;
+    }
+
+    .timeline-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(212,175,55,.25);
+    }
+
+    .timeline-card h3{
+      color:var(--gold);
+      margin-bottom:10px;
+    }
+
+    .timeline-card p{
+      color:#ddd;
+      line-height:1.7;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:40px 20px;
+      color:#aaa;
+      border-top:1px solid rgba(212,175,55,.2);
+    }
+
+    /* MODAL */
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.8);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1000;
+      padding:20px;
+    }
+
+    .modal.active{
+      display:flex;
+    }
+
+    .modal-content{
+      width:100%;
+      max-width:500px;
+      background:#151515;
+      border:1px solid rgba(212,175,55,.4);
+      border-radius:25px;
+      padding:30px;
+      position:relative;
+    }
+
+    .modal-content h2{
+      color:var(--gold);
+      margin-bottom:20px;
+      text-align:center;
+      font-family:'Cinzel', serif;
+    }
+
+    .close{
+      position:absolute;
+      right:20px;
+      top:15px;
+      font-size:25px;
+      cursor:pointer;
+      color:white;
+    }
+
+    input, textarea, select{
+      width:100%;
+      margin-bottom:15px;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:#262626;
+      color:white;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(145deg,var(--gold),#b8860b);
+      color:#000;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    button:hover{
+      transform:scale(1.02);
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      .top h1{
+        font-size:40px;
+      }
+
+      .couple-photo{
+        width:180px;
+        height:180px;
+      }
+
+      .circle-btn{
+        width:100px;
+        height:100px;
+      }
+
+      .date-item{
+        width:100px;
+        height:100px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===============================
+       SOM DE FUNDO
+  ================================= -->
+
+  <!-- SUBSTITUA O LINK PELO SEU ÁUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="WhatsApp Audio 2026-05-26 at 09.19.31.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- ===============================
+       CAPA INICIAL
+  ================================= -->
+
+  <div class="cover" id="cover">
+
+    <div class="envelope">
+
+      <div class="seal" id="openInvite">
+        <span>❤</span>
+      </div>
+
+    </div>
+
+    <div class="cover-text">
+      <h1>Wedding Invitation</h1>
+      <p>Toque no selo para abrir o convite</p>
+    </div>
+
+  </div>
+
+  <!-- ===============================
+       CONTEÚDO PRINCIPAL
+  ================================= -->
+
+  <div class="main" id="mainContent">
+
+    <section class="hero">
+
+      <div class="card">
+
+        <div class="top">
+
+          <h3>JUNTOS PARA SEMPRE</h3>
+
+          <!-- NOMES DOS NOIVOS -->
+          <h1>Maria & João</h1>
+
+          <p>
+            Com grande alegria e amor, convidamos você para celebrar conosco
+            o momento mais especial das nossas vidas.
+          </p>
+
+          <!-- FOTO DOS NOIVOS -->
+          <div class="couple-photo">
+            <img src="WhatsApp Image 2026-05-2ddd6 at 09.26.50.jpeg" alt="Noivos">
+          </div>
+
+          <!-- DATA -->
+          <div class="date-box">
+
+            <div class="date-item">
+              <h2>28</h2>
+              <span>Dia</span>
+            </div>
+
+            <div class="date-item">
+              <h2>12</h2>
+              <span>Mês</span>
+            </div>
+
+            <div class="date-item">
+              <h2>2026</h2>
+              <span>Ano</span>
+            </div>
+
+            <div class="date-item">
+              <h2>16H</h2>
+              <span>Hora</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- BOTÕES -->
+        <div class="actions">
+
+          <!-- MAPA CERIMÔNIA -->
+          <a href="https://maps.google.com" target="_blank" class="circle-btn">
+            <i>📍</i>
+            <span>Local da Cerimónia</span>
+          </a>
+
+          <!-- MAPA FESTA -->
+          <a href="https://maps.google.com" target="_blank" class="circle-btn">
+            <i>🎉</i>
+            <span>Local da Celebração</span>
+          </a>
+
+          <!-- CONFIRMAR PRESENÇA -->
+          <div class="circle-btn" onclick="openModal('confirmModal')">
+            <i>✔</i>
+            <span>Confirmar Presença</span>
+          </div>
+
+          <!-- PRESENTE -->
+          <div class="circle-btn" onclick="openModal('giftModal')">
+            <i>🎁</i>
+            <span>Oferecer Presente</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline">
+
+      <h2>Programação do Evento</h2>
+
+      <div class="timeline-container">
+
+        <div class="timeline-card">
+          <h3>💍 Cerimónia</h3>
+          <p>
+            Início da cerimónia religiosa e troca de alianças.
+          </p>
+        </div>
+
+        <div class="timeline-card">
+          <h3>🥂 Recepção</h3>
+          <p>
+            Brinde especial e recepção dos convidados.
+          </p>
+        </div>
+
+        <div class="timeline-card">
+          <h3>🎶 Festa</h3>
+          <p>
+            Celebração com música, dança e jantar especial.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      Feito com amor ❤ | Convite Premium de Casamento
+    </footer>
+
+  </div>
+
+  <!-- ===============================
+       MODAL CONFIRMAÇÃO
+  ================================= -->
+
+  <div class="modal" id="confirmModal">
+
+    <div class="modal-content">
+
+      <span class="close" onclick="closeModal('confirmModal')">×</span>
+
+      <h2>Confirmar Presença</h2>
+
+      <input type="text" id="guestName" placeholder="Seu nome">
+
+      <select id="guestNumber">
+        <option>1 Pessoa</option>
+        <option>2 Pessoas</option>
+        <option>3 Pessoas</option>
+        <option>4 Pessoas</option>
+      </select>
+
+      <button onclick="sendConfirmation()">
+        Confirmar via WhatsApp
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ===============================
+       MODAL PRESENTE
+  ================================= -->
+
+  <div class="modal" id="giftModal">
+
+    <div class="modal-content">
+
+      <span class="close" onclick="closeModal('giftModal')">×</span>
+
+      <h2>Escolha um Presente</h2>
+
+      <select id="giftSelect">
+
+        <option>Jogo de Panelas</option>
+        <option>Microondas</option>
+        <option>TV Smart</option>
+        <option>Jantar Romântico</option>
+        <option>Frigobar</option>
+        <option>Air Fryer</option>
+        <option>Outro</option>
+
+      </select>
+
+      <textarea
+      id="customGift"
+      placeholder="Caso o presente não esteja na lista, escreva aqui..."></textarea>
+
+      <button onclick="sendGift()">
+        Enviar Presente via WhatsApp
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ===============================
+       SCRIPT
+  ================================= -->
+
+  <script>
+
+    // ABRIR CONVITE
+
+    const openInvite = document.getElementById('openInvite');
+    const cover = document.getElementById('cover');
+    const main = document.getElementById('mainContent');
+    const music = document.getElementById('bgMusic');
+
+    openInvite.addEventListener('click', ()=>{
+
+      cover.classList.add('hide');
+
+      setTimeout(()=>{
+        main.classList.add('show');
+      },800);
+
+      // TOCAR MÚSICA
+      music.play();
+
+    });
+
+    // MODAIS
+
+    function openModal(id){
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id){
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // CONFIRMAR PRESENÇA
+
+    function sendConfirmation(){
+
+      const name = document.getElementById('guestName').value;
+      const people = document.getElementById('guestNumber').value;
+
+      // COLOQUE O NÚMERO DOS NOIVOS
+      const phone = '258847648786';
+
+      const message =
+      `Olá! Meu nome é ${name}. Confirmo minha presença no casamento. Quantidade: ${people}`;
+
+      const url =
+      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      window.open(url,'_blank');
+
+    }
+
+    // ENVIAR PRESENTE
+
+    function sendGift(){
+
+      const selectedGift = document.getElementById('giftSelect').value;
+      const customGift = document.getElementById('customGift').value;
+
+      const phone = '258840000000';
+
+      let finalGift = selectedGift;
+
+      if(selectedGift === 'Outro'){
+        finalGift = customGift;
+      }
+
+      const message =
+      `Olá! Gostaria de oferecer o seguinte presente aos noivos: ${finalGift}`;
+
+      const url =
+      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      window.open(url,'_blank');
+
+    }
+
+  </script>
+
+</body>
+</html>
